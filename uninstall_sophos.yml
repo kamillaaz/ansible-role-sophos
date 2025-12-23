@@ -1,0 +1,13 @@
+- hosts: uninstall-sophos
+  become: true
+
+  tasks:
+    - name: Run Sophos uninstall script
+      ansible.builtin.shell: ./uninstall.sh --force
+      args:
+        chdir: /opt/sophos-spl/bin
+      register: uninstall_output
+
+    - name: Print uninstall output
+      ansible.builtin.debug:
+        var: uninstall_output.stdout_lines

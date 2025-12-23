@@ -1,0 +1,25 @@
+- hosts: sophos
+  become: yes
+
+  vars:
+    sophos_installer_path: /path/to/file/SophosSetup.sh
+    sophos_installer_dest: /root/SophosSetup.sh
+    sophos_relay_ip: "<IP-address>"
+    sophos_relay_hostname: "<relaysophos-hostname>"
+
+  tasks:
+    - name: Copy Sophos installer
+      ansible.builtin.copy:
+        src: "{{ sophos_installer_path }}"
+        dest: "{{ sophos_installer_dest }}"
+        mode: '0755'
+
+    - name: Ensure Sophos relay is present in /etc/hosts
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        line: "{{ sophos_relay_ip }} {{ sophos_relay_hostname }}"
+        state: present
+        backup: yes
+
+    - name: Install Sophos
+      ansible.builtin.command: "{{ sophos_installer_dest }}"
